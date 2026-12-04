@@ -2,7 +2,7 @@
 
 A pizza ordering web application featuring cart management, checkout with geolocation address autofill, and live order status tracking.
 
-**Live Demo:** [https://fast-react-pizza-theta-one.vercel.app/16:27](https://fast-react-pizza-theta-one.vercel.app/16:27)
+**Live Demo:** [https://fast-react-pizza-theta-one.vercel.app/16:27](https://fast-react-pizza-theta-one.vercel.app/)
 
 > **Note:** Course-based learning project, extended and improved by me.
 
