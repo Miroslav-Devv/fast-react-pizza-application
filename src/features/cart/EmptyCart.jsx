@@ -2,7 +2,7 @@ import LinkButton from "../../ui/LinkButton";
 
 function EmptyCart() {
   return (
-    <div className="py-10">
+    <div className="p-10">
       <LinkButton to="/menu">&larr; Back to menu</LinkButton>
 
       <p className="mt-4 text-2xl font-semibold">

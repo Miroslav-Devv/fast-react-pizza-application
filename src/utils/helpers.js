@@ -30,8 +30,6 @@ export function loadFromStorage(key, fallback) {
 }
 
 export function saveToStorage(key, value) {
-  console.log(JSON.stringify(value));
-
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (err) {

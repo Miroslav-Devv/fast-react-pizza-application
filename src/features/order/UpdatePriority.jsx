@@ -12,10 +12,7 @@ function UpdatePriority() {
   );
 }
 
-export const updateOrderAction = async ({ request, params }) => {
-  console.log(request);
-  console.log(params);
-
+export const updateOrderAction = async ({ params }) => {
   await updateOrder(params.orderId, { priority: true });
 
   return null;

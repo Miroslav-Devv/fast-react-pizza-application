@@ -12,7 +12,6 @@ import { useEffect } from "react";
 import UpdatePriority from "./UpdatePriority";
 
 function Order() {
-  // Everyone can search for all orders, so for privacy reasons we're gonna gonna exclude names or address, these are only for the restaurant staff
   const order = useLoaderData();
 
   const fetcher = useFetcher();
@@ -84,7 +83,7 @@ function Order() {
           To pay on delivery: {formatCurrency(orderPrice + priorityPrice)}
         </p>
       </div>
-      {!priority && <UpdatePriority />}
+      {status === "preparing" && !priority && <UpdatePriority />}
     </div>
   );
 }

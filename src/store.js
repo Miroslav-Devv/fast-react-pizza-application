@@ -1,6 +1,6 @@
 import { configureStore, createListenerMiddleware } from "@reduxjs/toolkit";
 import cartReducer from "./features/cart/cartSlice";
-import userReducer, { updateName, addOrders } from "./features/user/userSlice";
+import userReducer, { updateName } from "./features/user/userSlice";
 import { saveToStorage } from "./utils/helpers";
 
 const listener = createListenerMiddleware();
