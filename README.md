@@ -8,16 +8,16 @@ A pizza ordering web application featuring cart management, checkout with geoloc
 
 ## Screenshots
 
-|                      Desktop                      |
-| :-----------------------------------------------: |
-|  ![Desktop-screenshot](readme-assets/image.png),  |
-| ![Desktop-screenshot](readme-assets/image-1.png), |
-| ![Desktop-screenshot](readme-assets/image-2.png), |
-| ![Desktop-screenshot](readme-assets/image-3.png)  |
+### Desktop
 
-                 Mobile
+|                                                    |                                                    |
+| :------------------------------------------------: | :------------------------------------------------: |
+|  ![Desktop screenshot 1](readme-assets/image.png)  | ![Desktop screenshot 2](readme-assets/image-1.png) |
+| ![Desktop screenshot 3](readme-assets/image-2.png) | ![Desktop screenshot 4](readme-assets/image-3.png) |
 
-![Mobile-screenshot](readme-assets/image-4.png)
+### Mobile
+
+<img src="readme-assets/image-4.png" alt="Mobile screenshot" width="320" />
 
 ## Tech Stack
 
