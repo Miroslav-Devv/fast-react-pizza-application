@@ -6,7 +6,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { clearCart, getCart, getTotalCartPrice } from "../cart/cartSlice";
 import EmptyCart from "../cart/EmptyCart";
 import store from "../../store";
-import { formatCurrency, PRIORITY_RATE } from "../../utils/helpers";
+import {
+  formatCurrency,
+  PRIORITY_RATE,
+  saveToStorage,
+} from "../../utils/helpers";
+import { addOrders } from "../user/userSlice";
 import { fetchAddress } from "../user/userSlice";
 
 // https://uibakery.io/regex-library/phone-number
@@ -171,7 +176,11 @@ export const postOrderAction = async ({ request }) => {
     return { formError: "We couldn't place your order. Please try again." };
   }
 
+  store.dispatch(addOrders(newOrder));
+  console.log("POST");
+
   store.dispatch(clearCart());
+
   return redirect(`/order/${newOrder.id}`);
 };
 

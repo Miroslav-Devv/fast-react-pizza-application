@@ -9,6 +9,7 @@ import { menuLoader } from "./features/menu/Menu";
 import Error from "./ui/Error";
 import { postOrderAction } from "./features/order/CreateOrder";
 import { updateOrderAction } from "./features/order/UpdatePriority";
+import OrdersList, { ordersListLoader } from "./features/order/OrdersList";
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,11 @@ const router = createBrowserRouter([
           { path: "/", element: <Home /> },
           { path: "/menu", element: <Menu />, loader: menuLoader },
           { path: "/cart", element: <Cart /> },
+          {
+            path: "/orders",
+            element: <OrdersList />,
+            loader: ordersListLoader,
+          },
           {
             path: "/order/new",
             element: <CreateOrder />,

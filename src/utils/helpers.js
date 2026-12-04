@@ -30,6 +30,8 @@ export function loadFromStorage(key, fallback) {
 }
 
 export function saveToStorage(key, value) {
+  console.log(JSON.stringify(value));
+
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (err) {
@@ -38,3 +40,4 @@ export function saveToStorage(key, value) {
 }
 
 export const PRIORITY_RATE = 0.2;
+export const MAX_ORDERS = 20;

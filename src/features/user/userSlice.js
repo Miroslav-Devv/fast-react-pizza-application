@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { getAddress } from "../../services/apiGeocoding";
 import { loadFromStorage } from "../../utils/helpers";
+import { MAX_ORDERS } from "../../utils/helpers";
 
 function getPosition() {
   return new Promise(function (resolve, reject) {
@@ -30,6 +31,7 @@ export const fetchAddress = createAsyncThunk("user/fetchAddress", async () => {
 });
 
 const savedName = loadFromStorage("username", "");
+const orders = loadFromStorage("orders", []);
 
 const initialState = {
   username: typeof savedName === "string" ? savedName : "",
@@ -37,6 +39,7 @@ const initialState = {
   position: null,
   address: "",
   error: "",
+  orders: orders,
 };
 
 const userSlice = createSlice({
@@ -45,6 +48,13 @@ const userSlice = createSlice({
   reducers: {
     updateName: (state, action) => {
       state.username = action.payload;
+    },
+    addOrders: (state, action) => {
+      state.orders.unshift(action.payload);
+      state.orders = state.orders.slice(0, MAX_ORDERS);
+    },
+    updateOrders: (state, action) => {
+      state.orders = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -68,6 +78,12 @@ const userSlice = createSlice({
   },
 });
 
-export const { updateName } = userSlice.actions;
+export const getOrders = (state) => {
+  console.log(state.user.orders);
+
+  return state.user.orders ?? [];
+};
+
+export const { updateName, addOrders, updateOrders } = userSlice.actions;
 
 export default userSlice.reducer;
